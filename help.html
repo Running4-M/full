@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>App Help — Dark Mode</title>
+
+<!-- Simple, modern dark theme with variables -->
+<style>
+  :root{
+    --bg:#0b0e12;
+    --panel:#0f1720;
+    --muted:#9aa4b2;
+    --accent:#6ee7b7;
+    --accent-2:#7dd3fc;
+    --card:#0f1724;
+    --glass: rgba(255,255,255,0.02);
+    --glass-2: rgba(255,255,255,0.03);
+    --success:#2dd4bf;
+    --danger:#fb7185;
+    --radius:14px;
+    --gap:18px;
+    --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 400px at 10% 10%, rgba(125,211,252,0.04), transparent 8%),
+      radial-gradient(900px 300px at 90% 90%, rgba(110,231,183,0.03), transparent 10%),
+      var(--bg);
+    color:#E6EEF3;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap);
+  }
+
+  header.topbar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    justify-content:space-between;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    padding:12px 18px;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.02);
+    backdrop-filter: blur(6px);
+  }
+
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow: 0 6px 24px rgba(125,211,252,0.08), inset 0 -6px 16px rgba(0,0,0,0.2);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#06121a;
+  }
+  .title {
+    display:flex;flex-direction:column;
+    line-height:1;
+  }
+  .title .app { font-weight:700; font-size:14px }
+  .title .sub { color:var(--muted); font-size:12px }
+
+  nav.controls{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .search{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    background:var(--glass);
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.02);
+    min-width:260px;
+  }
+  .search input{
+    background:transparent;border:0;color:inherit;outline:none;font-size:13px;
+    width:100%;
+  }
+  .navtabs{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    overflow:auto;
+  }
+  .navtabs a{
+    font-size:13px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);
+    transition:all .18s;
+  }
+  .navtabs a.active{
+    color:#06121a;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    box-shadow:0 6px 18px rgba(110,231,183,0.06);
+    font-weight:600;
+  }
+
+  main.container{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:20px;
+  }
+
+  .hero{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.02);
+    display:flex;gap:18px;align-items:center;justify-content:space-between;
+    box-shadow:var(--shadow);
+  }
+  .hero h1{margin:0;font-size:20px}
+  .hero p{margin:0;color:var(--muted);font-size:13px}
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap:18px;
+  }
+
+  section.help-card{
+    background: linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));
+    border-radius:var(--radius);
+    padding:18px;
+    border: 1px solid rgba(255,255,255,0.02);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.5);
+  }
+
+  .card-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  }
+  .card-head h2{margin:0;font-size:16px}
+  .card-head p{margin:0;color:var(--muted);font-size:13px}
+
+  .placeholder{
+    margin-top:12px;
+    height:140px;border-radius:10px;background:linear-gradient(180deg,var(--glass-2),transparent);
+    border: 1px dashed rgba(255,255,255,0.04);
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:13px;
+  }
+
+  .help-body{margin-top:12px;color:#dfe9ef;font-size:13px}
+  .help-body ol, .help-body ul{margin:10px 0 10px 18px}
+  .help-body li{margin:8px 0;}
+
+  .mini {
+    display:flex;gap:8px;align-items:center;margin-top:12px;
+  }
+  .badge{
+    padding:6px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.02);color:var(--muted)
+  }
+
+  .accordion{
+    margin-top:12px;
+  }
+  .acc-item{border-radius:10px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02)}
+  .acc-head{
+    display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;
+  }
+  .acc-head h3{margin:0;font-size:14px}
+  .acc-head .muted{color:var(--muted);font-size:13px}
+  .acc-body{padding:12px 14px;border-top:1px solid rgba(255,255,255,0.02);display:none;color:var(--muted);font-size:13px}
+
+  .kbd{background:#07101a;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.02);font-size:12px;color:var(--muted)}
+  .btn{
+    display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));color:var(--accent);
+    cursor:pointer;font-weight:600;font-size:13px;
+  }
+
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .muted{color:var(--muted)}
+  .small{font-size:13px;color:var(--muted)}
+
+  footer{
+    display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;
+    gap:12px;margin-top:6px;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width:720px){
+    .search{min-width:140px}
+    header.topbar{flex-direction:column;align-items:stretch;gap:12px}
+    .navtabs{justify-content:flex-start}
+  }
+
+  /* helper styles for inline examples */
+  .example{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border:1px solid rgba(255,255,255,0.02);
+    padding:10px;border-radius:8px;margin-top:10px;color:var(--muted);font-size:13px;
+  }
+  .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);font-size:12px}
+  .muted-block{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="topbar" role="banner" aria-label="Help page header">
+  <div class="brand" role="img" aria-hidden="false">
+    <div class="logo">C</div>
+    <div class="title">
+      <div class="app">Calendar AI — Help</div>
+      <div class="sub">Fuel the start, not the schedule</div>
+    </div>
+  </div>
+
+  <nav class="controls" aria-label="Top controls">
+    <div class="search" role="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m-2.3-3.3A7 7 0 1 0 6 10a7 7 0 0 0 8.35 8.35z"></path></svg>
+      <input id="search" placeholder="Search help (e.g. 'smart plan', 'templates')" />
+      <button class="btn" id="clearSearch" title="Clear search">Clear</button>
+    </div>
+
+    <div class="navtabs" role="navigation" aria-label="Help sections">
+      <a href="#calendar" class="active">Calendar</a>
+      <a href="#responses">Responses</a>
+      <a href="#focus">Focus Mode</a>
+      <a href="#chat">Just Chat</a>
+      <a href="#doc">Doc Live</a>
+      <a href="#settings">Settings</a>
+      <a href="#payments">Payments</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container" role="main">
+  <div class="hero" aria-hidden="false">
+    <div>
+      <h1>Help center — quick guides & walkthroughs</h1>
+      <p>Concise, searchable help for each major area. Everything here is written so people can get started fast — with examples, troubleshooting tips and keyboard shortcuts.</p>
+    </div>
+    <div class="row">
+      <div class="pill">Dark mode</div>
+      <div class="pill">No sidebar layout</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="help-card" tabindex="0" aria-labelledby="calendar-title">
+      <div class="card-head">
+        <div>
+          <h2 id="calendar-title">Calendar — create & manage events</h2>
+          <p class="small">Add events, attach context, pick templates and let AI help draft the first steps.</p>
+        </div>
+        <div class="mini"><span class="badge">Core feature</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Calendar screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <strong>What the Calendar helps with</strong>
+        <ul>
+          <li>Create events (single, recurring, multi-day) with attachments (files, URLs, notes).</li>
+          <li>Use templates to collect structured information for complex events (interviews, talks, workshops).</li>
+          <li>AI-assisted responses and "smart plans" for complex events — automatic for complex events; optional for simple reminders.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">How to add an event — step-by-step</h3>
+        <ol>
+          <li><strong>Open the new-event modal.</strong> Click + Add event or type <span class="kbd">N</span>.</li>
+          <li><strong>Enter title & description.</strong> Add date/time, location and optional attachments (drag & drop supported).</li>
+          <li><strong>Pick a template (optional).</strong> For complex events choose a template like "Speech", "Interview" or "Project Kickoff" to capture extra fields.</li>
+          <li><strong>Toggle AI:</strong> For simple tasks, enable <em>AI</em> manually if you want a generated response. Complex templates will auto-enable AI-generated suggestions.</li>
+          <li><strong>Save:</strong> The event is added to your calendar. If AI is enabled (or event auto-qualified), a Response will be generated and placed into the Responses area.</li>
+        </ol>
+
+        <div class="example">
+          Example: Create a 'Product demo' event
+          <ol>
+            <li>Title: <em>Product demo for Acme Corp</em></li>
+            <li>Template: <em>Speech</em> (AI will ask for tone & audience)</li>
+            <li>Attachments: Slide deck + meeting link</li>
+            <li>AI toggled: yes → Response arrives with suggested talking points and a 5-step rehearsal plan</li>
+          </ol>
+        </div>
+
+        <h3 style="margin-top:12px">Best practices & tips</h3>
+        <ul>
+          <li><strong>Use templates for important events.</strong> Templates give the AI structured context and produce far more useful responses.</li>
+          <li><strong>Short titles + detailed description.</strong> The AI reads both — a concise title + clear description yields better, targeted responses.</li>
+          <li><strong>Attach files/URLs early.</strong> If you attach a brief, the AI can scan context and tailor suggestions and steps.</li>
+          <li><strong>Keyboard shortcuts:</strong> <span class="kbd">N</span> new event, <span class="kbd">/</span> focus search, <span class="kbd">Esc</span> close modal.</li>
+        </ul>
+
+        <div class="accordion" aria-hidden="false">
+          <div class="acc-item">
+            <div class="acc-head" data-acc>
+              <h3>Troubleshooting: Event not triggering AI response</h3>
+              <div class="muted">Quick checks</div>
+            </div>
+            <div class="acc-body">
+              <ul>
+                <li>Is the event marked as <strong>simple</strong>? Simple reminders do not auto-generate responses — toggle AI on the event.</li>
+                <li>Does the template include required fields? Some templates will wait for extra fields before generating responses.</li>
+                <li>Check your AI settings in <strong>Settings → AI</strong> to ensure generation is enabled for your account.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-head" data-acc>
+              <h3>Advanced: Attachments & context</h3>
+              <div class="muted">How AI uses attachments</div>
+            </div>
+            <div class="acc-body">
+              <p>The AI will inspect short text attachments and extract key points. For larger files, it uses metadata and the first/last 1-2 paragraphs unless you explicitly request a deeper scan.</p>
+              <p>If you want the AI to focus on a specific file, mark it as "Primary" before saving the event.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Responses Section -->
+    <section id="responses" class="help-card" tabindex="0" aria-labelledby="responses-title">
+      <div class="card-head">
+        <div>
+          <h2 id="responses-title">Responses — AI answers & smart plans</h2>
+          <p class="small">Where AI-generated guidance, summaries and plans appear for events.</p>
+        </div>
+        <div class="mini"><span class="badge">AI workflows</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Responses screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <strong>What are Responses?</strong>
+        <p>When an event qualifies (complex event or user toggled AI), the Responses area collects an AI-generated reply. This can be a summary, suggested actions, a personalized plan, or a draft email / script — depending on the event type and template.</p>
+
+        <h3 style="margin-top:12px">Response flow — how it works</h3>
+        <ol>
+          <li><strong>Event + context:</strong> Title, description, template fields and attachments form the input.</li>
+          <li><strong>AI chooses a template:</strong> If you used no template, the AI may internally select an appropriate response shape (e.g., "Speech", "Project Plan").</li>
+          <li><strong>Response appears:</strong> A card with summary, suggested action items and a <em>Generate Smart Plan</em> button appears.</li>
+          <li><strong>Smart Plan (optional):</strong> Clicking this converts the response into a structured multi-step plan with durations, checkboxes, and estimated effort.</li>
+        </ol>
+
+        <h3 style="margin-top:12px">Smart Plan — what it does</h3>
+        <p>Smart Plans turn free text into actionable steps. Each step includes:</p>
+        <ul>
+          <li>A short title</li>
+          <li>Estimated time to complete</li>
+          <li>Suggested owner (you can choose)</li>
+          <li>Attachments or links (carry-over from the event)</li>
+          <li>Optional sub-tasks and reminders</li>
+        </ul>
+
+        <div class="example">
+          Generate a Smart Plan for "Conference talk":
+          <ol>
+            <li>AI suggests: "Outline talk" (45 mins) → "Draft slides" (2 hrs) → "Rehearse" (1 hr) → "Finalize Q&A" (30 mins)</li>
+            <li>You may edit times, reorder steps, or delete steps before saving the plan.</li>
+            <li>Once saved, you can "Enter Focus Mode" for guided execution.</li>
+          </ol>
+        </div>
+
+        <h3 style="margin-top:12px">Editing & updating plans</h3>
+        <ul>
+          <li><strong>Inline edits:</strong> Click any step to rename, add notes, or attach files.</li>
+          <li><strong>Re-generate:</strong> If you change the event details later, click "Regenerate response" — the AI will propose an updated plan (your edits are preserved as suggestions).</li>
+          <li><strong>Export:</strong> Convert plan steps into calendar events or reminders in one click (select dates/times during export).</li>
+        </ul>
+
+        <div class="accordion">
+          <div class="acc-item">
+            <div class="acc-head" data-acc>
+              <h3>Why doesn't a simple task auto-generate?</h3>
+              <div class="muted">Design decision</div>
+            </div>
+            <div class="acc-body">
+              <p>Simple tasks (short reminders, one-off chores) often don't need a smart plan. The UI keeps them lightweight — you must explicitly toggle AI-enabled when creating a simple task to receive a response. Complex tasks (templates, long descriptions, or multi-day events) auto-generate responses to save time.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-head" data-acc>
+              <h3>Troubleshooting: Smart plan looks off</h3>
+              <div class="muted">Fixes & tips</div>
+            </div>
+            <div class="acc-body">
+              <ul>
+                <li>Update the event description with explicit constraints (budget, participants, duration).</li>
+                <li>Attach sample materials so AI can match tone/format.</li>
+                <li>Use the template field choices — they dramatically improve plan relevance.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Focus Mode Chat -->
+    <section id="focus" class="help-card" tabindex="0" aria-labelledby="focus-title">
+      <div class="card-head">
+        <div>
+          <h2 id="focus-title">Focus Mode Chat — guided execution</h2>
+          <p class="small">Follow a Smart Plan step-by-step, with an AI assistant that stays context-aware of the plan.</p>
+        </div>
+        <div class="mini"><span class="badge">Guided work</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Focus mode screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <strong>How Focus Mode works</strong>
+        <p>When you open a Smart Plan, choose "Enter Focus Mode" to start a session. Focus Mode converts each step into a conversational checkpoint the AI will walk you through. You can mark steps done, ask for help, request clarifications, or request re-estimates.</p>
+
+        <h3 style="margin-top:12px">AI tiers available</h3>
+        <p>Focus Mode offers three tiers of AI models — choose the level of depth, latency and creativity you want for the session.</p>
+        <ul>
+          <li><strong>Tier 1: Assistant</strong> — fast, light-weight, practical suggestions for checklist-style help.</li>
+          <li><strong>Tier 2: Planner</strong> — better at multi-step reasoning and alternatives (recommended for most plans).</li>
+          <li><strong>Tier 3: Strategist</strong> — deep, creative, and context-heavy responses (use for high-complexity tasks).</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Using Focus Mode — day-of checklist</h3>
+        <ol>
+          <li>Select "Enter Focus Mode" from a saved Smart Plan.</li>
+          <li>Pick AI tier (default: Planner) and session length.</li>
+          <li>The chat opens and shows the current step; ask the AI for help, or click "Next" to proceed.</li>
+          <li>Use "Add context" to attach files or notes during the session — the AI will re-evaluate remaining steps dynamically.</li>
+        </ol>
+
+        <div class="example">
+          Example: While rehearsing a talk, ask in Focus Mode: <em>"Can you shorten this bullet list into a 45-second summary?"</em> — the AI will rewrite with the plan context in mind.
+        </div>
+
+        <h3 style="margin-top:12px">Tips & safety</h3>
+        <ul>
+          <li>Focus Mode saves chat transcripts tied to the Smart Plan so you can revisit decisions later.</li>
+          <li>If you want the AI not to use external attachments, toggle "Use attachments" off in the session settings.</li>
+          <li>When you finish, click "Exit & summarize" to produce a short meeting-style recap you can add to the calendar event or export as notes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Just Chat -->
+    <section id="chat" class="help-card" tabindex="0" aria-labelledby="chat-title">
+      <div class="card-head">
+        <div>
+          <h2 id="chat-title">Just Chat — flexible AI conversation</h2>
+          <p class="small">A general-purpose chat where you can brainstorm, draft, or create events directly from the conversation.</p>
+        </div>
+        <div class="mini"><span class="badge">Conversational</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Just chat screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <strong>Key capabilities</strong>
+        <ul>
+          <li>Free-form chat with the AI for brainstorming, editing, or drafting.</li>
+          <li><strong>Add Event Mode:</strong> Toggle to let the AI create calendar events or multi-day plans from chat messages.</li>
+          <li>Attach files or links directly in chat to provide context for the AI.</li>
+          <li>Use the chat to create content and then "Promote" that content into an event or Smart Plan.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Create an event from chat (quick flow)</h3>
+        <ol>
+          <li>Start a chat and describe what you want (e.g., "Create a half-day workshop on design thinking in September").</li>
+          <li>Toggle <em>Add Event Mode</em> or click "Create event from message".</li>
+          <li>Review the extracted event fields, pick dates/times, and confirm.</li>
+          <li>Event added to calendar and response + Smart Plan generated if you chose AI.</li>
+        </ol>
+
+        <div class="example">
+          Example prompt: "Plan a 3-part onboarding for new hires over one week; include a welcome call, product demo and a 1-on-1." → Toggle Add Event Mode → Confirm → Event created + suggested reminders.
+        </div>
+
+        <h3 style="margin-top:12px">Tips for better chat-to-event conversions</h3>
+        <ul>
+          <li>Be explicit about date ranges and participants.</li>
+          <li>Mention the expected length of each session (e.g., 30m, 1h).</li>
+          <li>Attach supporting docs to let AI prefill descriptions or checklist items.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Doc Live -->
+    <section id="doc" class="help-card" tabindex="0" aria-labelledby="doc-title">
+      <div class="card-head">
+        <div>
+          <h2 id="doc-title">Doc Live — collaborative writing with AI</h2>
+          <p class="small">A live document editor with AI tools to review tone, grammar, expand ideas, and open a side-chat for discussing edits.</p>
+        </div>
+        <div class="mini"><span class="badge">Editor + AI</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Doc live screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <strong>Primary controls you'll see in Doc Live</strong>
+        <ul>
+          <li><strong>What do you think so far</strong> — quick feedback summary of clarity, flow and structure.</li>
+          <li><strong>Check grammar</strong> — grammar, punctuation, readability suggestions (accept individually or apply all).</li>
+          <li><strong>Rewrite this</strong> — multiple rewrite styles: formal, conversational, creative, concise, expand, or pivot to a different message.</li>
+          <li><strong>Expand ideas</strong> — fleshes out short bullet points into paragraphs or outlines.</li>
+          <li><strong>Simplify language</strong> — produces an easier-to-read version (good for public docs).</li>
+          <li><strong>Adjust tone</strong> — toggle between humorous, serious, persuasive, empathetic, etc.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Discuss further — how the side-chat works</h3>
+        <p>Click "Discuss further" and a chat pane opens on the right while the document remains visible. Use it to:</p>
+        <ul>
+          <li>Ask follow-up questions about suggested edits.</li>
+          <li>Attach files or the Smart Plan from Responses to provide context.</li>
+          <li>Iteratively refine a section without losing your document view.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Workflow examples</h3>
+        <div class="example">
+          Scenario: You're writing a pitch deck slide paragraph that feels too stiff.
+          <ol>
+            <li>Click "What do you think so far" → receive short critique.</li>
+            <li>Choose "Rewrite this" → select "conversational" → accept or tweak.</li>
+            <li>If you want extra context, attach the Smart Plan from your event so the draft matches the plan goals.</li>
+          </ol>
+        </div>
+
+        <h3 style="margin-top:12px">Buttons & behaviour details</h3>
+        <ul>
+          <li><strong>Check grammar</strong> shows inline suggestions you can accept one-by-one or "Apply all".</li>
+          <li><strong>Rewrite</strong> opens 2–3 variants; pick one or ask for another pass.</li>
+          <li><strong>Discuss further</strong> spawns a focused chat bound to the doc and (if you choose) to a linked Smart Plan for richer AI answers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="help-card" tabindex="0" aria-labelledby="settings-title">
+      <div class="card-head">
+        <div>
+          <h2 id="settings-title">Settings — personalization & controls</h2>
+          <p class="small">Account, AI preferences, notifications and integrations.</p>
+        </div>
+        <div class="mini"><span class="badge">Configuration</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Settings screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <p><strong>Note:</strong> These entries are placeholder examples — adjust copy and options to match your actual settings screen.</p>
+
+        <h3 style="margin-top:12px">Common settings panels</h3>
+        <ul>
+          <li><strong>Account</strong> — profile, email, connected calendars, timezone (Europe/London), language.</li>
+          <li><strong>AI & Responses</strong> — global toggle for AI suggestions, default AI tier, max tokens / response length, auto-regenerate behavior.</li>
+          <li><strong>Notifications</strong> — email, push, and in-app reminders timing; default snooze durations.</li>
+          <li><strong>Integrations</strong> — Google Calendar, Outlook, Slack, Zoom; enable/disable per-integration and set scopes.</li>
+          <li><strong>Privacy & Data</strong> — attachments handling, data retention options, and export / delete account tools.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Tips</h3>
+        <ul>
+          <li>Set your default AI tier under AI settings if you prefer Planner or Strategist as the starting tier.</li>
+          <li>Use Integration settings to automatically attach meeting links when events include guests.</li>
+          <li>Control data retention if you need to limit how long chats or generated content are stored.</li>
+        </ul>
+
+        <div class="accordion">
+          <div class="acc-item">
+            <div class="acc-head" data-acc>
+              <h3>Quick: Reset AI defaults</h3>
+              <div class="muted">Step-by-step</div>
+            </div>
+            <div class="acc-body">
+              <ol>
+                <li>Open Settings → AI & Responses.</li>
+                <li>Click "Reset to defaults".</li>
+                <li>Verify your preferred default AI tier and auto-generate behavior.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Payments & Subscriptions -->
+    <section id="payments" class="help-card" tabindex="0" aria-labelledby="payments-title">
+      <div class="card-head">
+        <div>
+          <h2 id="payments-title">Payments & Subscriptions</h2>
+          <p class="small">Manage plans, billing, invoices and payment methods (placeholder content).</p>
+        </div>
+        <div class="mini"><span class="badge">Billing</span></div>
+      </div>
+
+      <div class="placeholder" role="img" aria-label="Payments screenshot placeholder">
+        IMAGE / GIF PLACEHOLDER (gray box)
+      </div>
+
+      <div class="help-body">
+        <p><strong>Note:</strong> Example content — replace specifics with your product's actual plans & policies.</p>
+
+        <h3 style="margin-top:12px">Common tasks</h3>
+        <ul>
+          <li><strong>Change plan:</strong> In Billing → Plans, pick a new plan and confirm. Upgrades take effect immediately; downgrades at period end.</li>
+          <li><strong>Update payment method:</strong> Add / remove cards, set default. We accept major cards and payment providers.</li>
+          <li><strong>View invoices:</strong> Billing → Invoices shows PDF downloads and line-item charges.</li>
+          <li><strong>Apply coupons:</strong> Enter coupon codes at checkout — check expiry dates.</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Troubleshooting</h3>
+        <ul>
+          <li>Failed payment? Check card expiry, billing address and ensure there are sufficient funds.</li>
+          <li>If invoice details are wrong, contact support with the invoice number and preferred billing info.</li>
+        </ul>
+
+        <div class="example">
+          Billing example: Switching from "Starter" → "Pro" mid-cycle will prorate charges and show adjustment on your next invoice.
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div>Still stuck? Contact support: <strong>support@calendarai.app</strong></div>
+    <div class="muted">Last updated: Aug 18, 2025</div>
+  </footer>
+</main>
+
+<script>
+  // ======= Simple interactive behaviors =======
+  // - Search filters section titles and content
+  // - Clear search
+  // - Top nav anchors update active state on click
+  // - Accordions toggle
+  // - Smooth scroll for anchors
+
+  (function(){
+    const searchInput = document.getElementById('search');
+    const clearBtn = document.getElementById('clearSearch');
+    const sections = Array.from(document.querySelectorAll('section.help-card'));
+    const navLinks = Array.from(document.querySelectorAll('.navtabs a'));
+
+    // Utility: case-insensitive contains
+    function containsText(el, q){
+      return el.innerText.toLowerCase().includes(q.toLowerCase());
+    }
+
+    // Filter sections by search query
+    function filter(q){
+      const trimmed = q.trim().toLowerCase();
+      if(!trimmed){
+        sections.forEach(s=> s.style.display='block');
+        navLinks.forEach(l=> l.style.display='inline-flex');
+        return;
+      }
+      sections.forEach(s=>{
+        const visible = containsText(s, trimmed);
+        s.style.display = visible ? 'block' : 'none';
+      });
+      // hide nav items that no longer match
+      navLinks.forEach(link=>{
+        const target = document.querySelector(link.getAttribute('href'));
+        link.style.display = (target && target.style.display !== 'none') ? 'inline-flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', (e)=> filter(e.target.value));
+    clearBtn.addEventListener('click', ()=>{ searchInput.value=''; filter(''); searchInput.focus(); });
+
+    // Smooth scroll + active state
+    navLinks.forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        navLinks.forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Accordion toggles
+    const accHeads = Array.from(document.querySelectorAll('[data-acc]'));
+    accHeads.forEach(h=>{
+      h.addEventListener('click', ()=> {
+        const body = h.nextElementSibling;
+        const open = body.style.display === 'block';
+        // close all in this section
+        const parent = h.closest('.accordion');
+        Array.from(parent.querySelectorAll('.acc-body')).forEach(b=> b.style.display='none');
+        if(!open) body.style.display='block';
+      });
+    });
+
+    // Update active nav item on scroll (simple)
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = entry.target.id;
+          navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+        }
+      });
+    }, {root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0});
+
+    sections.forEach(s => observer.observe(s));
+
+    // accessible keyboard: close search with Escape
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        if(document.activeElement === searchInput){
+          searchInput.value=''; filter(''); searchInput.blur();
+        }
+      }
+      if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // On load: focus nothing, but ensure displayed sections visible
+    filter('');
+  })();
+</script>
+
+</body>
+</html>
